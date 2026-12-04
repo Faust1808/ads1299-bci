@@ -99,17 +99,8 @@ python bci_viewer.py            # 或自行打包：python -m PyInstaller --clea
 
 ## 硬件
 
-完整设计（导联方式、DRL、输入滤波、ADS1299 寄存器配置、已知通道问题）见
-**[docs/hardware.md](docs/hardware.md)**。要点：
-
-| 项 | 说明 |
-| --- | --- |
-| 主控 / ADC | ESP32-S3-WROOM-1-N16R8 + ADS1299（8 通道 24 bit） |
-| 采样率 / 增益 | 250 SPS；CH2–CH8 增益 12，CH1 增益 24（测试信号配置） |
-| 导联 | SRB1 电压跟随器 → 左耳参考；8 通道负极共 SRB1 |
-| DRL | BIASOUT/BIASIN →（1 nF ∥ 1 MΩ）→ BIASINV → 360 kΩ → 右耳 |
-| 输入滤波 | 每通道 51 kΩ + 47 nF（约 30–66 Hz），无硬件工频陷波 |
-| 电极 | 干电极（梳齿 / pogo 针），枕区 O1/Oz/O2 → CH6/CH7/CH8 |
+硬件已开源到立创开源平台，见：
+https://oshwhub.com/sun2024/project_kyuvzuaj?jspm=hub.cg.nr.gc&jlc_vid=RQVaVwFUT1MIVVBQEwRXBlxSElZbVwYHTlYPBV1eTlAxVlNfQVJbV11UQFldVjtWKAkaExQVTU5BCBcOAAkbBUoFGAxRDQlbHxQMSRcV
 
 ## 数据协议
 
