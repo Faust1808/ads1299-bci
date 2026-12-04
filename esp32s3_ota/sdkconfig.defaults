@@ -1,0 +1,29 @@
+# ESP32-S3 target
+CONFIG_IDF_TARGET="esp32s3"
+
+# Module: ESP32-S3-WROOM-1-N16R8 (16MB flash + 8MB octal PSRAM).
+# For other modules, change these lines:
+#   4MB:  CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+#         CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_4mb.csv"
+#   8MB:  CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+#         CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_8mb.csv"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_16mb.csv"
+
+# Octal PSRAM (R8 suffix)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+
+# Boot rollback: new firmware must verify itself and explicitly mark valid,
+# otherwise the next reboot falls back to the previous firmware.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# WiFi 凭据（演示用：把你的手机/路由器热点设成同样的名字和密码即可开箱使用）
+# 改成自己的网络后重新编译，或用 idf.py menuconfig 修改
+CONFIG_ESP_WIFI_SSID="BCI-Demo"
+CONFIG_ESP_WIFI_PASSWORD="bcidemo123"
+
+# 板子自带热点（APSTA 模式）：无路由器时电脑直连它，访问 http://192.168.4.1/
+CONFIG_ESP_WIFI_AP_SSID="BCI-ESP32"
+CONFIG_ESP_WIFI_AP_PASSWORD="bci12345678"

@@ -1,0 +1,15 @@
+# 上位机运行依赖（Python >= 3.10）
+# 安装：pip install -r requirements.txt
+
+numpy>=1.26
+scipy>=1.11
+pygame>=2.5
+
+# 仅 ssvep_stim.py 的 --video 视频模式需要
+opencv-python>=4.8
+
+# 仅离线分析脚本（analyze_rec.py / sweep_analysis.py / tune_analysis.py）需要
+matplotlib>=3.7
+
+# ---------- 可选：打包 exe ----------
+# pyinstaller>=6.0

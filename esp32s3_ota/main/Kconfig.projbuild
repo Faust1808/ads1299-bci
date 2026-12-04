@@ -1,0 +1,32 @@
+menu "OTA Firmware Configuration"
+
+    config ESP_WIFI_SSID
+        string "WiFi SSID"
+        default "BCI-Demo"
+        help
+            WiFi network name to connect to.
+            Demo default: set your phone/router hotspot to "BCI-Demo" / "bcidemo123"
+            and the board works out of the box. Change it for your own network.
+
+    config ESP_WIFI_PASSWORD
+        string "WiFi Password"
+        default "bcidemo123"
+        help
+            WiFi network password. See the demo note above.
+
+    config ESP_WIFI_AP_SSID
+        string "SoftAP SSID (board's own hotspot)"
+        default "BCI-ESP32"
+        help
+            The board also broadcasts its own WiFi hotspot (APSTA mode), so it can be
+            used without any router. Connect the PC to this SSID and open
+            http://192.168.4.1/ for the OTA page / data stream.
+
+    config ESP_WIFI_AP_PASSWORD
+        string "SoftAP Password (>= 8 chars, WPA2)"
+        default "bci12345678"
+        help
+            Password of the board's own hotspot. Change it before deploying.
+
+endmenu
+
